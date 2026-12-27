@@ -84,8 +84,7 @@ summary{min-height:44px;line-height:44px;cursor:pointer;text-align:center;font-s
 <h2 id="rh"></h2>
 <div class="score" id="sc"></div>
 <p class="c" id="rp"></p>
-<a class="btn line" id="ln">LINEで送る</a>
-<button class="btn" id="sh" hidden>スマホの共有メニューで送る</button>
+<button class="btn line" id="sh">送る</button>
 <button class="btn sub" id="ag">新しい勝負をはじめる</button>
 </section>
 </main>
@@ -138,16 +137,16 @@ const finish=()=>{const r=g;g=null;
   else{const code=`c-${r.seed}-${r.sp.map(x=>p36(x,3)).join('')}-${encN(me())}`;
     $('rh').textContent=sec(r.sp[4])+'秒でゴール';cards([[me(),r.sp[4],'win','oni']]);
     $('rp').textContent='この記録を挑戦状にして送ろう。相手は同じ並びで、あなたの走りと競走します。';
-    send(`${me()}から数字べんとう対決の挑戦状！\n記録は${sec(r.sp[4])}秒。勝てるかな？\n${BASE}#${code}`,'LINEで挑戦状を送る');show('res')}};
+    send(`${me()}から数字べんとう対決の挑戦状！\n記録は${sec(r.sp[4])}秒。勝てるかな？\n${BASE}#${code}`,'挑戦状を送る');show('res')}};
 const cards=l=>{$('sc').className='score'+(l.length<2?' solo':'');$('sc').replaceChildren(...l.map(([n,t,c,s])=>{const d=document.createElement('div');d.className=c;d.innerHTML=`<svg aria-hidden="true"><use href="#${s}"/></svg><p></p><div class="big"></div>`;d.children[1].textContent=n;d.children[2].textContent=sec(t)+'秒';return d}))};
 const result=(x,mine)=>{
   const d=Math.abs(x.a-x.b),w=x.a<x.b?x.an:x.bn,head=d?w+'の勝ち！':'引き分け！';
   $('rh').textContent=head;cards([[x.an,x.a,x.a<=x.b?'win':'lose','tama'],[x.bn,x.b,x.b<=x.a?'win':'lose','oni']]);
   $('rp').textContent=d?sec(d)+'秒差で決着':'100分の1秒までぴったり同じ';
-  $('ln').hidden=!mine;$('sh').hidden=!mine||!navigator.share;
-  if(mine)send(`数字べんとう対決の結果\n${head}\n${x.an} ${sec(x.a)}秒／${x.bn} ${sec(x.b)}秒\n${BASE}#r-${p36(x.a,3)}-${p36(x.b,3)}-${encN(x.an)}-${encN(x.bn)}`,'LINEで結果を送る');
+  $('sh').hidden=!mine;
+  if(mine)send(`数字べんとう対決の結果\n${head}\n${x.an} ${sec(x.a)}秒／${x.bn} ${sec(x.b)}秒\n${BASE}#r-${p36(x.a,3)}-${p36(x.b,3)}-${encN(x.an)}-${encN(x.bn)}`,'結果を送る');
   show('res')};
-const send=(t,label)=>{msg=t;$('ln').hidden=false;$('sh').hidden=!navigator.share;$('ln').textContent=label;$('ln').href='https://line.me/R/share?text='+encodeURIComponent(t)};
+const send=(t,label)=>{msg=t;$('sh').hidden=false;$('sh').textContent=label;};
 const open=x=>{g=null;if(!x){op=null;home();return false}
   if(x.k==='r'){op=null;result(x,false);return true}
   op=x;let old=null;try{old=JSON.parse(store.get('nb-'+x.code))}catch{}
@@ -157,7 +156,8 @@ $('go').onclick=start;
 $('grid').addEventListener('pointerdown',tap);
 $('grid').addEventListener('click',e=>{if(e.detail===0)tap(e)});
 $('ag').onclick=()=>{op=null;home()};
-$('sh').onclick=()=>navigator.share({text:msg}).catch(()=>{});
+// 共有メニューがないブラウザ(LINE内など)ではLINEの送信画面を開く
+$('sh').onclick=()=>{if(navigator.share)navigator.share({text:msg}).catch(()=>{});else location.href='https://line.me/R/share?text='+encodeURIComponent(msg)};
 $('paste').oninput=e=>{const x=parse(e.target.value);if(x){e.target.value='';$('pasteMsg').textContent='';open(x)}else $('pasteMsg').textContent=e.target.value?'挑戦状のリンクが見つかりません。メッセージ全体を貼り付けてください。':''};
 addEventListener('hashchange',()=>{const x=parse(location.hash);if(x)open(x)});
 open(parse(location.hash));
