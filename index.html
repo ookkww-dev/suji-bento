@@ -2,45 +2,47 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>数字べんとう対決</title>
+<title>数字サーキット対決</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
-:root{color-scheme:light;--red:#c4321f;--deep:#97200f;--nori:#1c211c;--rice:#fffaf0;--egg:#ffc93c}
+:root{color-scheme:light;--red:#3a3f47;--deep:#22262c;--nori:#15181c;--rice:#ffffff;--egg:#ffd21f;--me:#e5262b;--op:#1f7be0}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--red);color:var(--rice);font:500 16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
 h1,h2,.big,.tile,.btn{font-family:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif;font-weight:400}
-main{max-width:480px;min-height:100%;margin:auto;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+main{max-width:480px;min-height:calc(100% - 14px);margin:auto;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:16px}
 h1,h2{margin:0;font-size:clamp(32px,9.5vw,44px);line-height:1.1;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 p{margin:0}
 .btn{display:block;width:100%;min-height:58px;padding:14px;border:0;border-radius:16px;background:var(--egg);color:var(--nori);font-size:19px;line-height:1.4;text-align:center;text-decoration:none;box-shadow:0 5px 0 #b57f0a;cursor:pointer}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b57f0a}
-.btn.sub{background:var(--deep);color:var(--rice);box-shadow:0 5px 0 #6c1408}
+.btn.sub{background:var(--deep);color:var(--rice);box-shadow:0 5px 0 #101317}
 .btn.line{background:#06c755;color:#04240f;box-shadow:0 5px 0 #048a3b}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 section{display:grid;gap:16px}
 .c{text-align:center}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.kerb{height:14px;background:repeating-linear-gradient(90deg,var(--me) 0 28px,#fff 28px 56px)}
+.b1{--b:var(--me);--d:#a3141a}.b2{--b:var(--op);--d:#1254a3}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="oni" viewBox="0 0 100 100"><path d="M36 82v11h-8M62 82v11h-8" fill="none" stroke="#7a4a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 8c7 0 11 4 15 11l24 45c6 12 0 22-13 22H24C11 86 5 76 11 64l24-45C39 12 43 8 50 8z" fill="#fffaf0"/><path d="M65 19l24 45c6 12 0 22-13 22H60c16-10 18-38 5-67z" fill="#ead9bd"/><path d="M34 60h32v26H34z" fill="#1c211c"/><circle cx="39" cy="44" r="4" fill="#1c211c"/><circle cx="61" cy="44" r="4" fill="#1c211c"/><path d="M45 50q5 5 10 0" fill="none" stroke="#1c211c" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="51" r="4" fill="#f59a84"/><circle cx="69" cy="51" r="4" fill="#f59a84"/></symbol>
-<symbol id="tama" viewBox="0 0 100 100"><path d="M36 82v11h-8M66 82v11h-8" fill="none" stroke="#7a4a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="52" width="76" height="34" rx="15" fill="#fffaf0"/><path d="M14 74q36 10 72 0-2 12-14 12H27q-12 0-13-12z" fill="#ead9bd"/><rect x="6" y="20" width="88" height="42" rx="12" fill="#ffc93c"/><path d="M6 48h88v2q0 12-12 12H18Q6 62 6 50z" fill="#e79f16"/><path d="M42 20h16v66H42z" fill="#1c211c"/><circle cx="29" cy="38" r="4" fill="#1c211c"/><circle cx="71" cy="38" r="4" fill="#1c211c"/><path d="M24 29l8 3M76 29l-8 3" stroke="#1c211c" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="bike" viewBox="0 0 140 100"><g fill="#15181c" stroke="#0a0c0e" stroke-width="1"><circle cx="29" cy="73" r="20"/><circle cx="112" cy="73" r="20"/></g><g fill="#5c636d"><circle cx="29" cy="73" r="12"/><circle cx="112" cy="73" r="12"/></g><g fill="#c9ced6"><circle cx="29" cy="73" r="5"/><circle cx="112" cy="73" r="5"/></g><path d="M29 73L60 66" stroke="#c9ced6" stroke-width="7" stroke-linecap="round"/><path d="M112 73L97 40" stroke="#ffd21f" stroke-width="6" stroke-linecap="round"/><path d="M50 78h34l8-14H54z" fill="#8b929c"/><path d="M22 84l34-6v7l-32 6z" fill="#c9ced6"/><path d="M10 40l34 2 14 14-6 8-16-12z" fill="var(--b)"/><path d="M58 44c10-8 24-8 34-6l20 2c8 3 13 9 15 15l-19 1-14 24H64l-10-18z" fill="var(--b)"/><path d="M58 62l44-4-9 22H64z" fill="var(--d)"/><path d="M99 39l8-12c7 3 11 9 13 16z" fill="#bfe6ff" opacity=".9"/><circle cx="82" cy="60" r="10" fill="#fff"/><path d="M38 40c4-14 18-22 34-23l16 4-4 12-20 6-8 10-14-2z" fill="#f2f4f7"/><path d="M40 40c4-10 12-16 22-19l-2 14-12 12z" fill="var(--b)"/><path d="M42 42l22 4 2 18 10 6-3 6-18-6-4-16-12-4z" fill="#dfe3e8"/><path d="M72 24l10 18 18 1v6l-23 1-13-18z" fill="#f2f4f7"/><circle cx="90" cy="18" r="14" fill="var(--b)"/><path d="M91 11h13c1 5 0 9-3 12l-11-2z" fill="#15181c"/><path d="M77 14c4-3 8-4 13-3l-1 4-12 3z" fill="#fff"/></symbol>
 </svg>
+<div class="kerb" aria-hidden="true"></div>
 <main>
 
 <style>
-.hero{display:block;width:100%;height:auto}
+.hero{display:block;width:100%;height:auto;border-radius:18px}
 label{font-weight:800}
 input{display:block;width:100%;height:52px;margin-top:4px;padding:0 14px;border:0;border-radius:12px;background:var(--rice);color:var(--nori);font:800 18px "M PLUS Rounded 1c",sans-serif}
 summary{min-height:44px;line-height:44px;cursor:pointer;text-align:center;font-size:14px}
 </style>
 <section id="home">
-<h1 id="ttl">数字べんとう対決</h1>
-<svg class="hero" viewBox="0 0 360 170" aria-hidden="true"><ellipse cx="180" cy="152" rx="172" ry="16" fill="#97200f"/><path d="M180 12l12 34 34-14-16 32 36 12-36 12 16 32-34-14-12 34-12-34-34 14 16-32-36-12 36-12-16-32 34 14z" fill="#ffc93c"/><text x="180" y="86" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="27" fill="#1c211c">VS</text><use href="#oni" x="0" y="20" width="136" height="136"/><use href="#tama" x="222" y="18" width="136" height="136"/></svg>
+<h1 id="ttl">数字サーキット対決</h1>
+<svg class="hero" viewBox="0 0 360 190" aria-hidden="true"><path d="M0 0h360v190H0z" fill="#7cc8f2"/><circle cx="300" cy="34" r="18" fill="#fff3b0"/><path d="M0 74q50-34 104-14t96-10 90 4 70-8v60H0z" fill="#4f9a4b"/><path d="M0 92q90-20 180-6t180-8v40H0z" fill="#3b7f3d"/><path d="M0 98h360v92H0z" fill="#565c66"/><path d="M0 98h360v7H0z" fill="#fff"/><path d="M0 98h24v7H0zM48 98h24v7H48zM96 98h24v7H96zM144 98h24v7h-24zM192 98h24v7h-24zM240 98h24v7h-24zM288 98h24v7h-24zM336 98h24v7h-24z" fill="#e5262b"/><path d="M14 146h50M100 146h50M186 146h50M272 146h50" stroke="#fff" stroke-width="4" opacity=".55"/><path d="M4 92h34M0 104h20M10 150h26M0 164h30" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><use href="#bike" class="b2" x="184" y="28" width="150" height="107"/><use href="#bike" class="b1" x="34" y="64" width="174" height="124"/></svg>
 <p id="lead" class="c"></p>
 <label>あなたの名前（5文字まで）<input id="nm" maxlength="5" autocomplete="off" placeholder="ななし"></label>
 <button class="btn" id="go">スタート</button>
@@ -48,39 +50,44 @@ summary{min-height:44px;line-height:44px;cursor:pointer;text-align:center;font-s
 </section>
 
 <style>
-.lane{position:relative;height:60px;border-bottom:3px dashed #e8816f;margin-right:40px}
-.lane svg{position:absolute;bottom:-1px;left:0;width:40px;height:40px;transition:left .15s linear}
+.lane{position:relative;height:60px;border-bottom:3px dashed #aab1bb;margin-right:58px}
+.lane svg{position:absolute;bottom:-1px;left:0;width:58px;height:42px;transition:left .15s linear}
 .lane b{position:absolute;left:0;top:0;font-size:13px;line-height:20px}
-.lane::after{content:"";position:absolute;right:-40px;top:0;bottom:-3px;width:10px;background:repeating-conic-gradient(var(--nori) 0 25%,var(--rice) 0 50%) 0 0/10px 10px}
+.lane::after{content:"";position:absolute;right:-58px;top:0;bottom:-3px;width:12px;background:repeating-conic-gradient(var(--nori) 0 25%,var(--rice) 0 50%) 0 0/12px 12px}
 .hud{display:flex;justify-content:space-between;align-items:baseline}
 .hud .big{font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}
-.box{position:relative;background:var(--nori);padding:10px;border-radius:22px;box-shadow:0 8px 0 var(--deep),inset 0 0 0 3px #3d463c}
+.box{position:relative;background:var(--nori);padding:10px;border-radius:22px;box-shadow:0 8px 0 var(--deep),inset 0 0 0 3px #59616c}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.tile{aspect-ratio:1;border:0;padding:0;border-radius:12px;background:var(--rice);color:var(--nori);font-size:clamp(22px,7vw,32px);box-shadow:inset 0 -5px 0 #ead9bd;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.tile.done{background:#303830;color:transparent;box-shadow:none}
-.tile.bad{background:#ff8a73;animation:sh .25s}
+.tile{aspect-ratio:1;border:0;padding:0;border-radius:12px;background:var(--rice);color:var(--nori);font-size:clamp(22px,7vw,32px);box-shadow:inset 0 -5px 0 #cfd4da;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tile.done{background:#2a2f36;color:transparent;box-shadow:none}
+.tile.bad{background:#ff8f8f;animation:sh .25s}
 @keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-#cd{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;border-radius:22px;background:var(--nori);color:var(--egg)}
+#cd{position:absolute;inset:0;display:grid;place-items:center;border-radius:22px;background:var(--nori)}
+.lamps{display:flex;gap:16px}
+.lamps i{width:62px;height:62px;border-radius:50%;background:#3a1416;box-shadow:inset 0 0 0 5px #000}
+.lamps i.on{background:#ff2a2a;box-shadow:inset 0 0 0 5px #000,0 0 26px #ff2a2a}
 </style>
 <section id="play" hidden>
-<div><div class="lane"><b id="meN"></b><svg id="meR" aria-hidden="true"><use href="#oni"/></svg></div>
-<div class="lane" id="opL"><b id="opN"></b><svg id="opR" aria-hidden="true"><use href="#tama"/></svg></div></div>
+<div><div class="lane"><b id="meN"></b><svg id="meR" class="b1" aria-hidden="true"><use href="#bike"/></svg></div>
+<div class="lane" id="opL"><b id="opN"></b><svg id="opR" class="b2" aria-hidden="true"><use href="#bike"/></svg></div></div>
 <div class="hud"><span>つぎは <span class="big" id="nx">1</span></span><span class="big" id="tm">0.00</span></div>
-<div class="box"><div class="grid" id="grid"></div><div id="cd" class="big" role="status"></div></div>
+<div class="box"><div class="grid" id="grid"></div><div id="cd" role="img" aria-label="スタートの合図"><div class="lamps"><i></i><i></i><i></i></div></div></div>
 <p class="c" id="pen">まちがえると1秒プラス</p>
 </section>
 
 <style>
 .score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--nori);color:var(--rice);border-radius:22px;padding:16px 8px;box-shadow:0 8px 0 var(--deep);text-align:center}
 .score.solo{grid-template-columns:1fr}
-.score svg{width:104px;height:104px}
-.score .lose svg{transform:rotate(-14deg);opacity:.7}
+.score svg{width:128px;max-width:100%;height:92px}
+.score .lose svg{transform:rotate(-8deg);opacity:.7}
 .score .win svg{animation:hop .5s 6 alternate}
+.flag{height:28px;border-radius:8px;background:repeating-conic-gradient(#fff 0 25%,#15181c 0 50%) 0 0/28px 28px}
 .score p{font-weight:800;overflow-wrap:anywhere}
 .score .big{font-size:30px;line-height:1.2}
-@keyframes hop{to{transform:translateY(-10px)}}
+@keyframes hop{to{transform:translateX(10px)}}
 </style>
 <section id="res" hidden>
+<div class="flag" aria-hidden="true"></div>
 <h2 id="rh"></h2>
 <div class="score" id="sc"></div>
 <p class="c" id="rp"></p>
@@ -110,8 +117,8 @@ let op=null,g=null,msg='';
 const me=()=>$('nm').value.trim().slice(0,5)||'ななし';
 const show=i=>{for(const s of['home','play','res'])$(s).hidden=s!==i;scrollTo(0,0)};
 const home=()=>{
-  $('ttl').textContent=op?op.name+'からの挑戦状':'数字べんとう対決';
-  $('lead').textContent=op?`${op.name}の記録は${sec(op.sp[4])}秒。同じ並びの数字を1から25まで順番にタップして、先にゴールすれば勝ち。勝負は1回きり。`:'1から25まで順番にタップして速さを競うゲーム。先に自分の記録を作って、LINEで挑戦状を送ろう。';
+  $('ttl').textContent=op?op.name+'からの挑戦状':'数字サーキット対決';
+  $('lead').textContent=op?`${op.name}の記録は${sec(op.sp[4])}秒。同じ並びの数字を1から25まで順番にタップして、先にゴールすれば勝ち。勝負は1回きり。`:'1から25まで順番にタップして速さを競うゲーム。赤いランプが消えたらスタート。先に自分の記録を作って、LINEで挑戦状を送ろう。';
   $('go').textContent=op?'勝負する':'スタート';$('pasteBox').hidden=!!op;show('home')};
 const start=()=>{
   store.set('nb-name',$('nm').value);
@@ -121,7 +128,7 @@ const start=()=>{
   $('meR').style.left=$('opR').style.left='0';$('nx').textContent='1';$('tm').textContent='0.00';$('pen').textContent='まちがえると1秒プラス';
   $('grid').replaceChildren(...board(seed).map(n=>{const b=document.createElement('button');b.className='tile';b.textContent=n;b.dataset.n=n;return b}));
   $('cd').hidden=false;show('play');
-  let c=3;const tick=()=>{if(g!==run)return;if(c){$('cd').textContent=c--;setTimeout(tick,800)}else{$('cd').hidden=true;run.t0=performance.now();requestAnimationFrame(frame)}};tick()};
+  let c=3;const tick=()=>{if(g!==run)return;if(c){document.querySelectorAll('.lamps i').forEach((x,i)=>x.classList.toggle('on',i<4-c));c--;setTimeout(tick,800)}else{$('cd').hidden=true;run.t0=performance.now();requestAnimationFrame(frame)}};tick()};
 const now=()=>Math.round((performance.now()-g.t0)/10)+g.pen;
 const ghost=t=>{let a=0;for(let i=0;i<5;i++){const b=op.sp[i];if(t<b)return(i+(t-a)/(b-a))/5;a=b}return 1};
 const frame=()=>{if(!g||!g.t0)return;const t=now();$('tm').textContent=sec(t);if(op)$('opR').style.left=`calc(${ghost(t)*100}% - ${ghost(t)*8}px)`;requestAnimationFrame(frame)};
@@ -135,16 +142,16 @@ const tap=e=>{
 const finish=()=>{const r=g;g=null;
   if(op){const x={k:'r',a:op.sp[4],b:r.sp[4],an:op.name,bn:me()};store.set('nb-'+op.code,JSON.stringify(x));result(x,true)}
   else{const code=`c-${r.seed}-${r.sp.map(x=>p36(x,3)).join('')}-${encN(me())}`;
-    $('rh').textContent=sec(r.sp[4])+'秒でゴール';cards([[me(),r.sp[4],'win','oni']]);
-    $('rp').textContent='この記録を挑戦状にして送ろう。相手は同じ並びで、あなたの走りと競走します。';
-    send(`${me()}から数字べんとう対決の挑戦状！\n記録は${sec(r.sp[4])}秒。勝てるかな？\n${BASE}#${code}`,'挑戦状を送る');show('res')}};
-const cards=l=>{$('sc').className='score'+(l.length<2?' solo':'');$('sc').replaceChildren(...l.map(([n,t,c,s])=>{const d=document.createElement('div');d.className=c;d.innerHTML=`<svg aria-hidden="true"><use href="#${s}"/></svg><p></p><div class="big"></div>`;d.children[1].textContent=n;d.children[2].textContent=sec(t)+'秒';return d}))};
+    $('rh').textContent=sec(r.sp[4])+'秒でゴール';cards([[me(),r.sp[4],'win','b1']]);
+    $('rp').textContent='この記録を挑戦状にして送ろう。相手は同じ並びで、あなたの走りとレースします。';
+    send(`${me()}から数字サーキット対決の挑戦状！\n記録は${sec(r.sp[4])}秒。勝てるかな？\n${BASE}#${code}`,'挑戦状を送る');show('res')}};
+const cards=l=>{$('sc').className='score'+(l.length<2?' solo':'');$('sc').replaceChildren(...l.map(([n,t,c,s])=>{const d=document.createElement('div');d.className=c;d.innerHTML=`<svg class="${s}" aria-hidden="true"><use href="#bike"/></svg><p></p><div class="big"></div>`;d.children[1].textContent=n;d.children[2].textContent=sec(t)+'秒';return d}))};
 const result=(x,mine)=>{
   const d=Math.abs(x.a-x.b),w=x.a<x.b?x.an:x.bn,head=d?w+'の勝ち！':'引き分け！';
-  $('rh').textContent=head;cards([[x.an,x.a,x.a<=x.b?'win':'lose','tama'],[x.bn,x.b,x.b<=x.a?'win':'lose','oni']]);
+  $('rh').textContent=head;cards([[x.an,x.a,x.a<=x.b?'win':'lose','b2'],[x.bn,x.b,x.b<=x.a?'win':'lose','b1']]);
   $('rp').textContent=d?sec(d)+'秒差で決着':'100分の1秒までぴったり同じ';
   $('sh').hidden=!mine;
-  if(mine)send(`数字べんとう対決の結果\n${head}\n${x.an} ${sec(x.a)}秒／${x.bn} ${sec(x.b)}秒\n${BASE}#r-${p36(x.a,3)}-${p36(x.b,3)}-${encN(x.an)}-${encN(x.bn)}`,'結果を送る');
+  if(mine)send(`数字サーキット対決の結果\n${head}\n${x.an} ${sec(x.a)}秒／${x.bn} ${sec(x.b)}秒\n${BASE}#r-${p36(x.a,3)}-${p36(x.b,3)}-${encN(x.an)}-${encN(x.bn)}`,'結果を送る');
   show('res')};
 const send=(t,label)=>{msg=t;$('sh').hidden=false;$('sh').textContent=label;};
 const open=x=>{g=null;if(!x){op=null;home();return false}
