@@ -84,7 +84,8 @@ summary{min-height:44px;line-height:44px;cursor:pointer;text-align:center;font-s
 <h2 id="rh"></h2>
 <div class="score" id="sc"></div>
 <p class="c" id="rp"></p>
-<a class="btn line" id="ln" target="_blank" rel="noopener">LINEで送る</a>
+<a class="btn line" id="ln">LINEで送る</a>
+<button class="btn" id="sh" hidden>スマホの共有メニューで送る</button>
 <button class="btn sub" id="cp">文章をコピー</button>
 <button class="btn sub" id="ag">新しい勝負をはじめる</button>
 </section>
@@ -144,10 +145,10 @@ const result=(x,mine)=>{
   const d=Math.abs(x.a-x.b),w=x.a<x.b?x.an:x.bn,head=d?w+'の勝ち！':'引き分け！';
   $('rh').textContent=head;cards([[x.an,x.a,x.a<=x.b?'win':'lose','tama'],[x.bn,x.b,x.b<=x.a?'win':'lose','oni']]);
   $('rp').textContent=d?sec(d)+'秒差で決着':'100分の1秒までぴったり同じ';
-  $('ln').hidden=$('cp').hidden=!mine;
+  $('ln').hidden=$('cp').hidden=!mine;$('sh').hidden=!mine||!navigator.share;
   if(mine)send(`数字べんとう対決の結果\n${head}\n${x.an} ${sec(x.a)}秒／${x.bn} ${sec(x.b)}秒\n${BASE}#r-${p36(x.a,3)}-${p36(x.b,3)}-${encN(x.an)}-${encN(x.bn)}`,'LINEで結果を送る');
   show('res')};
-const send=(t,label)=>{msg=t;$('ln').hidden=$('cp').hidden=false;$('ln').textContent=label;$('cp').textContent='文章をコピー';$('ln').href='https://line.me/R/share?text='+encodeURIComponent(t)};
+const send=(t,label)=>{msg=t;$('ln').hidden=$('cp').hidden=false;$('sh').hidden=!navigator.share;$('ln').textContent=label;$('cp').textContent='文章をコピー';$('ln').href='https://line.me/R/share?text='+encodeURIComponent(t)};
 const open=x=>{g=null;if(!x){op=null;home();return false}
   if(x.k==='r'){op=null;result(x,false);return true}
   op=x;let old=null;try{old=JSON.parse(store.get('nb-'+x.code))}catch{}
@@ -157,6 +158,7 @@ $('go').onclick=start;
 $('grid').addEventListener('pointerdown',tap);
 $('grid').addEventListener('click',e=>{if(e.detail===0)tap(e)});
 $('ag').onclick=()=>{op=null;home()};
+$('sh').onclick=()=>navigator.share({text:msg}).catch(()=>{});
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('cp').textContent='コピーしました'}catch{$('cp').textContent='コピーできませんでした'}};
 $('paste').oninput=e=>{const x=parse(e.target.value);if(x){e.target.value='';$('pasteMsg').textContent='';open(x)}else $('pasteMsg').textContent=e.target.value?'挑戦状のリンクが見つかりません。メッセージ全体を貼り付けてください。':''};
 addEventListener('hashchange',()=>{const x=parse(location.hash);if(x)open(x)});
